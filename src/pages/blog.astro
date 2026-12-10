@@ -4,11 +4,11 @@ import PageHero from '../components/kit/PageHero.astro';
 import Enquiry from '../components/kit/Enquiry.astro';
 import Arrow from '../components/kit/Arrow.astro';
 import { seo } from '../data/site';
-import { roman } from '../data/extra';
+import { roman, ph } from '../data/extra';
 import posts from '../data/posts.json';
 ---
 <Base title={seo.blog.title} description={seo.blog.description}>
-  <PageHero title="Blog" compact>
+  <PageHero title="Blog" compact photo={ph.vaultedKitchen2}>
     <p class="label mute">{posts.length} articles</p>
   </PageHero>
 

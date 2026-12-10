@@ -3,10 +3,11 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/kit/PageHero.astro';
 import Arrow from '../components/kit/Arrow.astro';
 import { contact, site, services, seo } from '../data/site';
+import { ph } from '../data/extra';
 const f = contact.form;
 ---
 <Base title={seo.contact.title} description={seo.contact.description}>
-  <PageHero eyebrow={contact.eyebrow} title={contact.h1} lead={contact.lead} />
+  <PageHero eyebrow={contact.eyebrow} title={contact.h1} lead={contact.lead} photo={ph.pergola} />
 
   <section class="ct is-light section section--tight" data-header-theme="light">
     <div class="wrap ct__in">

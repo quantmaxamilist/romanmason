@@ -5,14 +5,14 @@ import Enquiry from '../components/kit/Enquiry.astro';
 import Img from '../components/kit/Img.astro';
 import Arrow from '../components/kit/Arrow.astro';
 import { services, servicesPage as sp, seo } from '../data/site';
-import { feat, work } from '../data/extra';
+import { ph } from '../data/extra';
 import posts from '../data/posts.json';
-const photoOf = (id?: string) => (id ? (Object.values(feat).find((p) => p.id === id) ?? work.find((p) => p.id === id)) : undefined);
+const photoOf = (key?: string) => (key ? ph[key as keyof typeof ph] : undefined);
 const postOf = (path: string) => posts.find((p) => p.path === path);
 const ind = sp.industries;
 ---
 <Base title={seo.services.title} description={seo.services.description}>
-  <PageHero eyebrow={sp.eyebrow} title={sp.h1} lead={sp.lead} photo={feat.joists} />
+  <PageHero eyebrow={sp.eyebrow} title={sp.h1} lead={sp.lead} photo={ph.barnGlazing} />
 
   <section class="sv is-light" data-header-theme="light">
     <div class="wrap">

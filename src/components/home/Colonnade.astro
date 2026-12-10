@@ -1,0 +1,169 @@
+---
+// The homepage gallery: a colonnade built from the logo's temple. Five bays (one per kind of work)
+// stand between the logo's own columns (its capital and base, with the fluted shaft stretched to
+// the full height), under the logo's dentil band and above its three steps. Each bay slowly cycles
+// through its best photos on its own; nothing needs a hover. Each bay opens the gallery on that kind.
+import { gallery as g } from '../../data/site';
+import { bays, cats, gallery, roman, srcsetOf } from '../../data/extra';
+import Column from '../site/Column.astro';
+import Arrow from '../kit/Arrow.astro';
+const label = (slug: string) => cats.find((c) => c.slug === slug)!.label;
+const count = (slug: string) => gallery.filter((p) => p.cat === slug).length;
+// Where the subject sits in each photo, so a narrow bay keeps it in view.
+const focus: Record<string, string> = {
+  'p-stables': '38% 50%', 'p-stables-stair': '42% 50%', 'p-stables-dormers': '45% 50%',
+  'p-oak-stair': '62% 50%', 'p-booth': '50% 60%', 'p-oak-table': '45% 60%',
+  'p-orangery-wisteria': '48% 60%', 'p-orangery-house': '40% 55%', 'p-black-cladding': '45% 50%', 'p-balcony-extension': '58% 50%',
+  'p-pergola': '45% 55%', 'p-barn-patio': '30% 50%', 'p-garden-room': '55% 55%',
+  'p-vaulted-kitchen': '62% 50%', 'p-ian-on-site': '70% 50%', 'p-timber-frame': '50% 50%',
+};
+---
+<section class="cl is-dark" data-header-theme="dark" id="gallery">
+  <div class="wrap">
+    <div class="cl__head">
+      <div class="cl__title">
+        <p class="label eyebrow" data-reveal="fade">{g.eyebrow}</p>
+        <h2 class="display display--2 cl__h" data-reveal="lines">{g.h1}</h2>
+      </div>
+      <div class="cl__side" data-reveal="fade">
+        <p class="mute">{g.lead}</p>
+        <a class="link" href="/gallery">Gallery<span class="mute">&nbsp;· {gallery.length} photographs</span><Arrow /></a>
+      </div>
+    </div>
+
+    <div class="cl__temple" data-colonnade>
+      <div class="cl__entab" aria-hidden="true"><i></i><i class="cl__dentils"></i><i></i></div>
+      <ol class="cl__row">
+        {bays.map((b, i) => (
+          <>
+            {i > 0 && (
+              <li class="cl__col" aria-hidden="true">
+                <Column class="cl__cap" viewBox="-1 57.5 82.6 23.6" />
+                <svg class="cl__shaft" viewBox="22.1 0 36.4 10" preserveAspectRatio="none" fill="currentColor">
+                  {[22.1, 27.7, 33.3, 38.9, 44.5, 50.1, 55.7].map((x) => <rect x={x} y="0" width="2.8" height="10" />)}
+                </svg>
+                <Column class="cl__base" viewBox="-1 185.5 82.6 10.5" />
+              </li>
+            )}
+            <li class:list={['cl__bay', { 'cl__bay--mid': i === 2 }]}>
+              <a class="cl__frame" href={`/gallery?cat=${b.cat}`} data-bay={i} aria-label={`${label(b.cat)}: ${count(b.cat)} photographs in the gallery`}>
+                {b.photos.map((p, k) => (
+                  <img
+                    class:list={['cl__img', { 'is-on': k === 0 }]}
+                    src={`/media/photos/${p.id}-s.webp`}
+                    srcset={srcsetOf(p)}
+                    sizes={i === 2 ? '(min-width: 62rem) 24vw, 80vw' : '(min-width: 62rem) 16vw, 80vw'}
+                    width={p.w} height={p.h} alt={k === 0 ? p.alt : ''} aria-hidden={k === 0 ? undefined : 'true'}
+                    loading="lazy" decoding="async"
+                    style={`object-position:${focus[p.id] ?? '50% 50%'}`}
+                  />
+                ))}
+              </a>
+              <p class="cl__cap-text" aria-hidden="true">
+                <span class="numeral cl__n">{roman(i + 1)}</span>
+                <span class="cl__label">{label(b.cat)}</span>
+                <span class="label cl__count">{count(b.cat)} photos</span>
+              </p>
+            </li>
+          </>
+        ))}
+      </ol>
+      <div class="cl__steps" aria-hidden="true"><i></i><i></i><i></i></div>
+      <!-- Wide screens: the captions sit under the steps, one under each bay, like an inscription. -->
+      <ol class="cl__caps" aria-hidden="true">
+        {bays.map((b, i) => (
+          <>
+            {i > 0 && <li></li>}
+            <li class:list={['cl__cap-text', { 'cl__bay--mid': i === 2 }]}>
+              <span class="numeral cl__n">{roman(i + 1)}</span>
+              <span class="cl__label">{label(b.cat)}</span>
+              <span class="label cl__count">{count(b.cat)} photos</span>
+            </li>
+          </>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cl { padding-block: var(--section); overflow: hidden; background: radial-gradient(110% 70% at 50% 100%, #1d1b18 0%, var(--ink) 65%); }
+  .cl__head { display: grid; gap: 2rem; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+  .cl__title { display: grid; gap: 1.5rem; }
+  .cl__h { max-width: 18ch; }
+  .cl__side { display: grid; gap: 1.25rem; justify-items: start; max-width: 46ch; }
+  @media (min-width: 62rem) { .cl__head { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); align-items: end; column-gap: 4rem; } }
+
+  /* Phones: the bays become a row you swipe; the columns step aside. */
+  .cl__entab, .cl__steps, .cl__col, .cl__caps { display: none; }
+  .cl__row { display: flex; gap: 0.75rem; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scrollbar-width: none; }
+  .cl__row::-webkit-scrollbar { display: none; }
+  .cl__bay { flex: 0 0 78%; scroll-snap-align: center; }
+  .cl__frame { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: var(--ink-3); border-radius: var(--radius); }
+  .cl__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.06); transition: opacity 1.4s var(--ease-in-out), transform 7s linear; }
+  .cl__img.is-on { opacity: 1; transform: scale(1); }
+  .cl__frame::after { content: ''; position: absolute; inset: 0; border: 1px solid rgba(244, 242, 237, 0.12); border-radius: inherit; pointer-events: none; transition: border-color var(--dur-2); }
+  .cl__frame:hover::after, .cl__frame:focus-visible::after { border-color: var(--brick-lit); }
+  .cl__cap-text { display: flex; align-items: baseline; gap: 0.6rem; margin-top: 0.9rem; }
+  .cl__n { color: var(--brick-lit); font-size: 0.85rem; min-width: 1.4em; }
+  .cl__label { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; letter-spacing: var(--track-display); font-size: 1rem; }
+  .cl__count { color: var(--on-dark-mute); margin-left: auto; }
+  .cl__bay:hover .cl__label { color: var(--brick-lit); }
+
+  /* Wide screens: the temple front. */
+  @media (min-width: 62rem) {
+    .cl__temple { --colw: clamp(2.2rem, 3.2vw, 3rem); --bayh: clamp(19rem, 29vw, 27rem); color: rgba(244, 242, 237, 0.82); }
+    .cl__entab, .cl__steps { display: grid; }
+    .cl__entab { gap: 3px; margin-bottom: 0.9rem; }
+    .cl__entab i { display: block; height: 3px; background: currentColor; }
+    /* The logo's dentils: 5.7 units wide on an 8.5-unit pitch. */
+    .cl__entab .cl__dentils { height: 7px; background: repeating-linear-gradient(90deg, currentColor 0 9px, transparent 9px 13.5px); margin-block: 2px; }
+    .cl__row { display: grid; grid-template-columns: 1fr var(--colw) 1fr var(--colw) 1.55fr var(--colw) 1fr var(--colw) 1fr; gap: 0 clamp(0.6rem, 1vw, 1rem); overflow: visible; margin: 0; padding: 0; }
+    .cl__bay { flex: none; }
+    .cl__frame { aspect-ratio: auto; height: var(--bayh); }
+    .cl__col { display: flex; flex-direction: column; align-items: center; height: var(--bayh); }
+    .cl__col :global(.cl__cap), .cl__col :global(.cl__base) { width: 100%; height: auto; flex: none; }
+    .cl__shaft { flex: 1; width: 44%; height: auto; min-height: 0; }
+    .cl__steps { gap: 4px; margin-top: 0.4rem; }
+    .cl__steps i { display: block; height: 3px; background: currentColor; }
+    .cl__steps i:nth-child(1) { margin-inline: 1%; }
+    .cl__steps i:nth-child(2) { margin-inline: 0.5%; }
+    .cl__bay .cl__cap-text { display: none; }
+    .cl__caps { display: grid; grid-template-columns: 1fr var(--colw) 1fr var(--colw) 1.55fr var(--colw) 1fr var(--colw) 1fr; gap: 0 clamp(0.6rem, 1vw, 1rem); margin-top: 1.1rem; color: var(--on-dark); }
+    .cl__caps .cl__cap-text { margin-top: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 0.6rem; row-gap: 0.25rem; align-items: baseline; }
+    .cl__caps .cl__count { grid-column: 2; margin-left: 0; }
+    .cl__bay--mid .cl__label { font-size: 1.1rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .cl__img { transition: none; transform: none; } }
+</style>
+
+<script>
+  // Each bay shows its next photo every few seconds, the bays one after another so the change
+  // ripples along the colonnade. Stops while the section is off screen.
+  import { reduced } from '../../scripts/core.js';
+  const root = document.querySelector('[data-colonnade]');
+  if (root && !reduced) {
+    const frames = [...root.querySelectorAll('.cl__frame')];
+    let timer = 0, step = 0, on = false;
+    const tick = () => {
+      const f = frames[step % frames.length];
+      const imgs = [...f.querySelectorAll('.cl__img')];
+      const cur = imgs.findIndex((im) => im.classList.contains('is-on'));
+      const next = imgs[(cur + 1) % imgs.length];
+      // Only fade to a photo that has loaded, so a bay never blinks to empty.
+      if (next.complete && next.naturalWidth) { imgs[cur].classList.remove('is-on'); next.classList.add('is-on'); }
+      else next.loading = 'eager';
+      step++;
+    };
+    const run = () => { clearInterval(timer); timer = setInterval(tick, 1300); };
+    new IntersectionObserver(([e]) => {
+      on = e.isIntersecting;
+      if (on) {
+        // Start fetching the other photos once the section is close.
+        root.querySelectorAll('.cl__img').forEach((im) => { im.loading = 'eager'; });
+        run();
+      } else clearInterval(timer);
+    }, { rootMargin: '0px 0px -15% 0px' }).observe(root);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) clearInterval(timer); else if (on) run(); });
+  }
+</script>

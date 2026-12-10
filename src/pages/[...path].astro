@@ -6,6 +6,7 @@ import Enquiry from '../components/kit/Enquiry.astro';
 import Arrow from '../components/kit/Arrow.astro';
 import { site } from '../data/site';
 import posts from '../data/posts.json';
+import { postPhoto } from '../data/extra';
 
 export function getStaticPaths() {
   return posts.map((post, i) => ({ params: { path: post.path }, props: { post, more: [1, 2, 3].map((n) => posts[(i + n) % posts.length]) } }));
@@ -24,7 +25,7 @@ const article = {
 ---
 <Base title={post.seoTitle} description={post.description} type="article" published={post.date} modified={post.modified}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(article)} />
-  <PageHero title={post.title} compact>
+  <PageHero title={post.title} compact photo={postPhoto[post.slug]}>
     <p class="label mute"><a class="po__back" href="/blog">Blog</a><span aria-hidden="true"> / </span>{post.category}<span aria-hidden="true"> · </span><time datetime={post.date.slice(0, 10)}>{post.dateText}</time></p>
   </PageHero>
 

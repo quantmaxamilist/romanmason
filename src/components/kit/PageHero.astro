@@ -2,7 +2,8 @@
 // Inner-page hero: dark, with the page's real h1. An optional photograph sits to the right on
 // wide screens and behind a shade on small ones. No watermark logos.
 import Img from './Img.astro';
-interface Props { eyebrow?: string; title: string; lead?: string; photo?: { id: string; w: number; h: number; alt: string }; compact?: boolean }
+import type { Photo } from '../../data/extra';
+interface Props { eyebrow?: string; title: string; lead?: string; photo?: Photo; compact?: boolean }
 const { eyebrow, title, lead, photo, compact = false } = Astro.props;
 ---
 <section class:list={['ph is-dark', { 'ph--photo': !!photo, 'ph--compact': compact }]} data-header-theme="dark">
@@ -30,8 +31,10 @@ const { eyebrow, title, lead, photo, compact = false } = Astro.props;
   .ph--compact .ph__h { font-size: var(--fs-display-2); max-width: 22em; }
   .ph__lead { max-width: 54ch; color: rgba(244, 242, 237, 0.82); }
   .ph__photo { aspect-ratio: 4 / 3; }
+  .ph--compact .ph__photo { aspect-ratio: 16 / 9; }
   @media (min-width: 62rem) {
     .ph--photo .ph__in { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; column-gap: clamp(2.5rem, 6vw, 6rem); }
     .ph__photo { aspect-ratio: 4 / 4.4; }
+    .ph--compact .ph__photo { aspect-ratio: 4 / 3; }
   }
 </style>

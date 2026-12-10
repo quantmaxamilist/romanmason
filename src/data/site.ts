@@ -137,6 +137,7 @@ export const services = [
     homeBody: 'Our commercial project management services cover every aspect of your construction project, from initial planning to final execution. We work closely with clients to ensure projects are completed on time and within budget, while meeting your specific business needs.',
     post: '2026/03/06/project-management-cheshire',
     part: 'emblem',
+    photo: 'ianOnSite',
   },
   {
     slug: 'multi-floor-construction',
@@ -145,7 +146,7 @@ export const services = [
     body: 'We are experts in multi-floor construction, providing comprehensive services for both internal and external projects. We ensure your building is both durable and visually appealing, meeting the demands of modern spaces.',
     post: '2026/01/29/multi-floor-construction-cheshire',
     part: 'columns',
-    photo: 'feat-joists',
+    photo: 'stables',
   },
   {
     slug: 'extensions',
@@ -154,7 +155,7 @@ export const services = [
     body: 'Specialising in extensions, our team designs and constructs additional spaces that integrate seamlessly with your existing structure. We focus on maximising both functionality and aesthetic coherence, enhancing the value and usability of your property.',
     post: '2026/02/06/extensions-in-cheshire',
     part: 'steps',
-    photo: 'work-21',
+    photo: 'orangeryWisteria',
   },
   {
     slug: 'spray-rendering',
@@ -163,7 +164,7 @@ export const services = [
     body: 'Our spray rendering services offer a high-quality finish for your building’s exterior, providing both enhanced aesthetics and increased durability. Ideal for both new constructions and refurbishments, spray rendering ensures a smooth, even finish that stands the test of time.',
     post: '2026/02/13/spray-rendering-cheshire',
     part: 'finish',
-    photo: 'feat-render',
+    photo: 'sprayMachine',
   },
   {
     slug: 'refurbishment',
@@ -172,7 +173,7 @@ export const services = [
     body: 'Revitalise your property with our refurbishment services. Whether you’re updating an outdated space or restoring a building to its former glory, we provide tailored solutions that blend modern standards with respect for the original structure, delivering results that breathe new life into your property.',
     post: '',
     part: 'top',
-    photo: 'feat-kitchen',
+    photo: 'oakTable',
   },
 ];
 

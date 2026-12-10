@@ -1,6 +1,6 @@
 ---
 import { home } from '../../data/site';
-import { feat } from '../../data/extra';
+import { ph } from '../../data/extra';
 import Img from '../kit/Img.astro';
 import Arrow from '../kit/Arrow.astro';
 const w = home.who;
@@ -15,10 +15,10 @@ const w = home.who;
     </div>
     <div class="who__media">
       <figure class="photo who__a" data-reveal="photo">
-        <Img {...feat.joists} sizes="(min-width: 62rem) 40vw, 92vw" />
+        <Img {...ph.balconyExtension} sizes="(min-width: 62rem) 40vw, 92vw" />
       </figure>
       <figure class="photo who__b" data-reveal="photo" data-delay="0.12">
-        <Img {...feat.roof} sizes="(min-width: 62rem) 22vw, 52vw" />
+        <Img {...ph.oakStair} sizes="(min-width: 62rem) 22vw, 52vw" />
       </figure>
     </div>
   </div>

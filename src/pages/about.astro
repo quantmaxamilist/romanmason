@@ -5,12 +5,11 @@ import Enquiry from '../components/kit/Enquiry.astro';
 import Img from '../components/kit/Img.astro';
 import Column from '../components/site/Column.astro';
 import { about, seo } from '../data/site';
-import { feat, work } from '../data/extra';
+import { ph } from '../data/extra';
 const numerals = ['I', 'II', 'III'];
-const byId = (id: string) => work.find((p) => p.id === id)!;
 ---
 <Base title={seo.about.title} description={seo.about.description}>
-  <PageHero eyebrow={about.eyebrow} title={about.h1} lead={about.lead[0]} photo={feat.kitchen} />
+  <PageHero eyebrow={about.eyebrow} title={about.h1} lead={about.lead[0]} photo={ph.stablesCar} />
 
   <!-- "Named after two sons": the sentence stands between the two columns of the logo. -->
   <section class="sons is-light section" data-header-theme="light">
@@ -45,8 +44,8 @@ const byId = (id: string) => work.find((p) => p.id === id)!;
   <section class="jrny is-dark section" data-header-theme="dark">
     <div class="wrap jrny__in">
       <div class="jrny__media">
-        <figure class="photo jrny__a" data-reveal="photo"><Img {...feat.render} sizes="(min-width: 62rem) 30vw, 70vw" /></figure>
-        <figure class="photo jrny__b" data-reveal="photo" data-delay="0.12"><Img {...byId('work-19')} sizes="(min-width: 62rem) 18vw, 40vw" /></figure>
+        <figure class="photo jrny__a" data-reveal="photo"><Img {...ph.venetianStair} sizes="(min-width: 62rem) 30vw, 70vw" /></figure>
+        <figure class="photo jrny__b" data-reveal="photo" data-delay="0.12"><Img {...ph.venetianCeiling} sizes="(min-width: 62rem) 22vw, 50vw" /></figure>
       </div>
       <div class="jrny__text">
         <p class="label eyebrow" data-reveal="fade">{about.journey.eyebrow}</p>
@@ -87,9 +86,9 @@ const byId = (id: string) => work.find((p) => p.id === id)!;
   }
 
   .jrny__in { display: grid; gap: clamp(2.5rem, 6vw, 5rem); }
-  .jrny__media { position: relative; padding-bottom: 14%; max-width: 34rem; }
+  .jrny__media { position: relative; padding-bottom: 20%; max-width: 34rem; }
   .jrny__a { aspect-ratio: 3 / 4; width: 72%; }
-  .jrny__b { position: absolute; right: 0; bottom: 0; width: 44%; aspect-ratio: 3 / 4; box-shadow: 0 0 0 0.6rem var(--ink); }
+  .jrny__b { position: absolute; right: 0; bottom: 0; width: 58%; aspect-ratio: 4 / 3; box-shadow: 0 0 0 0.6rem var(--ink); }
   .jrny__text { display: grid; gap: 1.5rem; align-content: center; }
   .jrny__h { max-width: 18ch; }
   .jrny__p { max-width: 36ch; color: rgba(244, 242, 237, 0.88); }
